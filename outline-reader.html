@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>告別焦慮 · 題綱閱讀版</title>
+<style>
+  :root{
+    --bg:#0a0d12;
+    --bg-2:#0f141b;
+    --panel:#141b24;
+    --panel-2:#19222d;
+    --ink:#e8edf2;
+    --ink-soft:#aab6c2;
+    --ink-dim:#6f7d8a;
+    --line:#23303d;
+    --noise:#ff5a3c;       /* 末日雜訊 紅橙 */
+    --noise-soft:#ff8c6b;
+    --signal:#3fd1c7;      /* 校準後 青藍 */
+    --signal-soft:#7fe6df;
+    --gold:#e8b86d;
+    --r:14px;
+    --maxw:880px;
+    --font:"PingFang TC","Noto Sans TC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(255,90,60,.10), transparent 60%),
+      radial-gradient(1000px 700px at 0% 110%, rgba(63,209,199,.08), transparent 60%),
+      var(--bg);
+    color:var(--ink);font-family:var(--font);line-height:1.85;
+    -webkit-font-smoothing:antialiased;text-wrap:pretty;
+    font-size:17px;letter-spacing:.01em;
+  }
+  /* CRT 掃描線 */
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay;opacity:.5}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  h1,h2,h3{text-wrap:balance;line-height:1.3}
+
+  /* ===== Hero ===== */
+  .hero{padding:80px 0 54px;text-align:center;position:relative}
+  .badge{display:inline-block;font-size:13px;letter-spacing:.32em;color:var(--noise-soft);
+    border:1px solid var(--line);border-radius:999px;padding:7px 18px;margin-bottom:26px;
+    text-transform:uppercase}
+  .hero h1{font-size:clamp(2.3rem,6vw,3.8rem);margin:0 0 14px;
+    background:linear-gradient(100deg,var(--noise),var(--gold) 55%,var(--signal));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{font-size:clamp(1rem,2.2vw,1.3rem);color:var(--ink-soft);margin:0 auto;max-width:620px}
+  .hero .meta{margin-top:26px;color:var(--ink-dim);font-size:14px;letter-spacing:.05em}
+  /* 頻率刻度盤裝飾 */
+  .dial{margin:40px auto 0;max-width:560px;height:46px;position:relative;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .dial .ticks{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+  .dial .ticks i{width:1px;height:14px;background:var(--ink-dim);opacity:.5}
+  .dial .ticks i:nth-child(5n){height:22px;opacity:.9}
+  .dial .needle{position:absolute;top:-6px;bottom:-6px;left:62%;width:2px;
+    background:linear-gradient(var(--noise),var(--signal));box-shadow:0 0 12px var(--noise)}
+  .dial .lab{position:absolute;top:50%;left:62%;transform:translate(-50%,-50%);
+    font-size:11px;color:var(--signal-soft);letter-spacing:.2em;background:var(--bg);padding:0 6px}
+
+  /* ===== 區塊 ===== */
+  section{padding:30px 0}
+  .lead{background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 8px;margin:14px 0 6px}
+  .lead h2{font-size:1.5rem;margin:.1em 0 .5em;color:var(--ink)}
+  .lead p{color:var(--ink-soft);margin:.4em 0 1em}
+  .lead .metaphor-list{list-style:none;padding:0;margin:0 0 14px}
+  .lead .metaphor-list li{padding:9px 0 9px 30px;position:relative;border-top:1px dashed var(--line);color:var(--ink-soft)}
+  .lead .metaphor-list li::before{content:"》";position:absolute;left:4px;color:var(--noise-soft)}
+  .lead .metaphor-list b{color:var(--signal-soft);font-weight:600}
+
+  /* 集 標題 */
+  .ep{margin:54px 0 6px;padding:22px 24px;border-radius:var(--r);position:relative;overflow:hidden;
+    border:1px solid var(--line)}
+  .ep.e1{background:linear-gradient(110deg,rgba(255,90,60,.14),rgba(255,90,60,.02))}
+  .ep.e2{background:linear-gradient(110deg,rgba(63,209,199,.14),rgba(63,209,199,.02))}
+  .ep .tag{font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+  .ep.e1 .tag{color:var(--noise-soft)} .ep.e2 .tag{color:var(--signal-soft)}
+  .ep h2{font-size:1.9rem;margin:.25em 0 .15em}
+  .ep .arc{font-size:14px;color:var(--ink-dim);margin-top:6px}
+  .ep .wave{position:absolute;right:-10px;top:0;bottom:0;width:200px;opacity:.25}
+
+  /* 起承轉合 標 */
+  .phase{display:flex;align-items:center;gap:12px;margin:30px 0 6px;color:var(--ink-dim);
+    font-size:13px;letter-spacing:.25em}
+  .phase::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .phase::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* 投影片卡 */
+  .slide{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+    padding:18px 20px;margin:12px 0;position:relative;transition:border-color .2s,transform .2s}
+  .slide:hover{border-color:var(--ink-dim);transform:translateX(3px)}
+  .slide .id{font-size:12px;color:var(--ink-dim);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+  .slide h3{font-size:1.18rem;margin:.2em 0 .5em}
+  .slide ul{margin:.2em 0;padding-left:1.15em}
+  .slide li{margin:.28em 0;color:var(--ink-soft)}
+  .slide .quote{color:var(--gold);font-weight:600}
+  .slide .img{display:block;margin-top:10px;padding:9px 12px;border-left:2px solid var(--line);
+    background:var(--bg-2);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--ink-dim)}
+  .slide .img b{color:var(--ink-soft);font-weight:600;letter-spacing:.05em}
+
+  /* 互動卡 特殊樣式 */
+  .slide.act{background:linear-gradient(135deg,rgba(232,184,109,.10),var(--panel-2));
+    border-color:rgba(232,184,109,.4)}
+  .slide.act .id{color:var(--gold)}
+  .slide.act h3::before{content:"🎙 ";}
+  .slide.act .pill{display:inline-block;font-size:11px;letter-spacing:.18em;color:#0a0d12;
+    background:var(--gold);border-radius:6px;padding:2px 9px;margin-bottom:8px;font-weight:700;text-transform:uppercase}
+
+  /* 對照表 */
+  .tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+  .tbl th,.tbl td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  .tbl th{background:var(--panel-2);color:var(--signal-soft);font-weight:600;letter-spacing:.04em}
+  .tbl td{color:var(--ink-soft)}
+
+  /* 三模型碰撞 */
+  .clash{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+  @media(min-width:680px){.clash{grid-template-columns:1fr 1fr 1fr}}
+  .model{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px}
+  .model h4{margin:.1em 0 .5em;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+  .model .dot{width:10px;height:10px;border-radius:50%}
+  .model.g .dot{background:#8ab4f8}.model.c .dot{background:var(--noise)}.model.cl .dot{background:var(--signal)}
+  .model ul{padding-left:1.05em;margin:.3em 0}
+  .model li{font-size:13.5px;color:var(--ink-soft);margin:.3em 0}
+  .model .pick{margin-top:8px;font-size:12.5px;color:var(--gold);border-top:1px dashed var(--line);padding-top:8px}
+
+  /* 下一步 */
+  .next{background:linear-gradient(180deg,var(--panel-2),var(--bg-2));border:1px solid var(--line);
+    border-radius:var(--r);padding:24px 26px;margin:40px 0 70px}
+  .next h2{margin-top:0;color:var(--signal-soft)}
+  .next ol{padding-left:1.2em}.next li{margin:.5em 0;color:var(--ink-soft)}
+
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:8px 0}
+  .foot{text-align:center;color:var(--ink-dim);font-size:13px;padding:30px 0 60px}
+  ::selection{background:var(--noise);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="badge">題綱閱讀版 · v2</span>
+    <h1>告別焦慮</h1>
+    <p class="sub">將傳統智慧化為抗壓的「心」濾鏡 —— 主軸隱喻：<b style="color:var(--noise-soft)">末日廣播電台</b></p>
+    <div class="meta">一般大眾公開講座（預錄影片）　·　兩集各 30 分　·　斯多葛 × 道家 × 禪宗 × 儒家 × 現代心理學</div>
+    <div class="dial"><div class="ticks">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div><div class="needle"></div><div class="lab">CALIBRATING</div></div>
+  </header>
+
+  <!-- 核心隱喻 -->
+  <section>
+    <div class="lead">
+      <h2>核心隱喻 · 你腦內的那座電台</h2>
+      <p>我們腦中有一座電台，它會不斷接收並放大「末日頻率」——但<b style="color:var(--signal-soft)">頻率是可以調的</b>。</p>
+      <ul class="metaphor-list">
+        <li>事件本身是中立的<b>訊號</b>；你對它的回應（調哪一台、放大哪個聲音）是<b>可以選的</b>。</li>
+        <li>種下負面念頭 = 調到末日頻道 → 發射出不好的反應。</li>
+        <li>抗焦慮 = 偵測雜訊 → 拆訊號 → 轉台 → 校準頻率 → <b>反向發射好訊號</b>。</li>
+        <li>兩集旅程：第一集學會「<b>偵測與接收</b>」，第二集學會「<b>校準與發射</b>」——從收訊者變成自己的電台台長。</li>
+      </ul>
+      <p style="font-size:14px;color:var(--ink-dim);border-top:1px solid var(--line);padding-top:12px">
+        🎨 視覺方向：80 年代復古電台 × 怪奇物語感（暗色基底、CRT 掃描線、顆粒、霓虹微光、廣播塔發射波紋）。
+        色彩弧線 <b style="color:var(--noise-soft)">末日雜訊紅橙</b> → <b style="color:var(--signal-soft)">校準後青藍</b>，全片由紅轉藍、由暗轉亮。
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 第一集 ========== -->
+  <div class="ep e1">
+    <div class="tag">Episode 01</div>
+    <h2>偵測：你腦內的末日頻率</h2>
+    <div class="arc">起（開場＋掃描你的頻率）→ 承（診斷焦慮如何運作）→ 轉（揭示電台隱喻）→ 合（第一道校準術＋拆訊號）</div>
+  </div>
+
+  <div class="phase">起 · OPENING</div>
+
+  <div class="slide"><div class="id">S1-01 · 封面</div>
+    <h3>告別焦慮 · 第一集</h3>
+    <ul><li>主標：偵測你腦內的末日頻率｜副標：將傳統智慧化為抗壓的「心」濾鏡</li></ul>
+    <span class="img"><b>IMG</b>　暗夜廣播塔，塔頂發射紅色雜訊波紋，遠方天空透出一絲青藍。復古海報 + CRT 顆粒。</span>
+  </div>
+
+  <div class="slide"><div class="id">S1-02 · 開場 Hook</div>
+    <h3>不是風動，不是旛動，仁者心動</h3>
+    <ul>
+      <li class="quote">六祖惠能 → 不是世界在吵，是你腦內的電台調到了那一台</li>
+      <li>提問：同一封「我們聊一下」，為何有人焦慮整夜、有人一笑置之？</li>
+    </ul>
+    <span class="img"><b>IMG</b>　戴耳機坐在黑暗中的人，頭部疊上發紅光的老收音機，四周靜電雪花。</span>
+  </div>
+
+  <div class="slide act"><div class="id">S1-03</div><span class="pill">互動 1</span>
+    <h3>末日頻率掃描</h3>
+    <ul>
+      <li>30 秒靜電白噪音 + 轉動的頻率刻度盤；選最近最常收到的一台，0–10 評分</li>
+      <li>FM01 失控台 / FM02 否定台 / FM03 完美台 / FM04 罪責台 / FM05 來不及台</li>
+      <li>「先別急著關掉它，我們只是確認訊號來源。」→ 寫到「頻率校準卡」</li>
+    </ul>
+    <span class="img"><b>IMG</b>　復古收音機刻度盤，五個頻道各標一名，指針停中間閃爍。</span>
+  </div>
+
+  <div class="slide"><div class="id">S1-04 · 本集承諾 + 講者切入</div>
+    <h3>「名不副實」的雜訊</h3>
+    <ul>
+      <li>講者埋線：曾站上講台教一件自己還沒做到的事，那種雜訊整夜廣播（S2 收尾回收）</li>
+      <li>第一集帶走：① 聽懂焦慮怎麼運作 ② 認出你的末日頻道 ③ 拆訊號的第一道工具</li>
+    </ul>
+    <span class="img"><b>IMG</b>　講台光圈下的人，身後牆面是發紅光的電台儀表板。</span>
+  </div>
+
+  <div class="phase">承 · DIAGNOSIS</div>
+
+  <div class="slide"><div class="id">S1-05 · 流程圖</div>
+    <h3>不是訊號，是你怎麼接收</h3>
+    <ul>
+      <li class="quote">愛比克泰德：困擾我們的，不是事情本身，而是我們對事情的看法</li>
+      <li>電台版 ABC：<b>訊號（事件）→ 接收/調頻（信念）→ 發射（情緒）</b>，槓桿在「調頻」格</li>
+      <li>常見雜訊扭曲：災難化、非黑即白、讀心術</li>
+    </ul>
+    <span class="img"><b>IMG</b>　訊號→收音機→喇叭 三格流程，中間收音機放大發光。</span>
+  </div>
+
+  <div class="slide act"><div class="id">S1-06</div><span class="pill">互動 2 · 預錄獨有</span>
+    <h3>倒帶重播</h3>
+    <ul>
+      <li>播 20 秒情境短劇：傳訊給主管已讀不回 → 腦內紅色雜訊暴衝</li>
+      <li>「這是預錄影片，我們能做現場做不到的事——倒帶。」畫面磁帶倒轉</li>
+      <li>同情境重播，疊上「調頻後的心」→ 不同反應。<b>事件中立，回應可選。</b></li>
+    </ul>
+    <span class="img"><b>IMG</b>　磁帶/膠卷倒轉，畫面分割左紅（焦慮版）右藍（調頻版）同場景。</span>
+  </div>
+
+  <div class="slide"><div class="id">S1-07 · 腦科學圖解</div>
+    <h3>焦慮時，你的電台硬體發生什麼</h3>
+    <ul>
+      <li>杏仁核 = 警報器（一偵測威脅就全頻廣播）；前額葉 = 主控台/剎車</li>
+      <li>慢性壓力 → 皮質醇偏高 → 杏仁核擴音器變大、主控台失靈 → 反芻（跳針重播）</li>
+      <li>焦慮不是你壞掉，是古老求生電台被現代生活一直誤觸開關</li>
+    </ul>
+    <span class="img"><b>IMG</b>　大腦剖面畫成電台機房：杏仁核=紅色擴音器、前額葉=藍色混音控台。</span>
+  </div>
+
+  <div class="slide"><div class="id">S1-08 · 卡片 ×4</div>
+    <h3>現代生活的訊號干擾源</h3>
+    <ul>
+      <li>數位通知 → 交感神經長期「過度收訊」｜晨起滑手機 → 壓力荷爾蒙滿格</li>
+      <li>反芻迴路（DMN）跳針｜超正常刺激 → 多巴胺依賴，靜頻變困難</li>
+    </ul>
+    <span class="img"><b>IMG</b>　被通知波、訊息泡泡、靜電干擾包圍的人，焦躁暖紅。</span>
+  </div>
+
+  <div class="phase">轉 · THE REVEAL</div>
+
+  <div class="slide"><div class="id">S1-09 · 全集主視覺</div>
+    <h3>核心隱喻揭示：你腦內的電台</h3>
+    <ul>
+      <li>模型：<b>外在訊號 →〔腦內電台：你調的頻率〕→ 你發射的反應</b></li>
+      <li>末日頻道 → 放大雜訊發射焦慮；轉台校準 → 收到事實發射平穩</li>
+      <li>傳統智慧 = 一套校準這台電台的古老技術</li>
+    </ul>
+    <span class="img"><b>IMG</b>　★最精緻頁。中央收音機，左側湧入混亂紅訊號，經旋鈕後右側輸出平穩藍波形。</span>
+  </div>
+
+  <div class="slide"><div class="id">S1-10 · 三欄</div>
+    <h3>三家，同一個發現</h3>
+    <ul>
+      <li>斯多葛（愛比克泰德）：困擾來自你的判斷｜禪宗（惠能）：是心動｜CBT（ABC）：信念決定情緒</li>
+      <li>相隔兩千年、橫跨東西，都指向「調頻那一格」</li>
+    </ul>
+    <span class="img"><b>IMG</b>　古希臘哲人／禪僧／現代學者三剪影，被同一道電波串連。</span>
+  </div>
+
+  <div class="slide"><div class="id">S1-11 · 彩蛋 / 時間軸</div>
+    <h3>最「科學」的療法，根基是古老智慧</h3>
+    <ul>
+      <li>史實：Albert Ellis 對佛洛伊德失望，轉讀奧勒留/塞內卡/愛比克泰德 → 開發 CBT 前身 REBT</li>
+      <li class="quote">我們以為很新的心理治療，其實是兩千年前訊號的「重新發射」</li>
+    </ul>
+    <span class="img"><b>IMG</b>　一條電波長河，從古希臘石柱流向現代診療室，橫向時間軸。</span>
+  </div>
+
+  <div class="phase">合 · FIRST TOOL</div>
+
+  <div class="slide"><div class="id">S1-12 · 兩欄分割</div>
+    <h3>第一道校準術：斯多葛控制二分法</h3>
+    <ul>
+      <li><b>可控</b>（行動、態度、努力＝我的發射源）／<b>不可控</b>（評價、結果、過去＝外界電離層）</li>
+      <li>功率從不可控收回 → 雜訊大降；設內在頻道「我會清晰發射觀點」而非「我必須被認可」</li>
+    </ul>
+    <span class="img"><b>IMG</b>　分隔線，左格發射塔（我能發射）、右格飄散電離層雲（不能控制）。</span>
+  </div>
+
+  <div class="slide act"><div class="id">S1-13</div><span class="pill">互動 3</span>
+    <h3>訊號 vs 雜訊分流台</h3>
+    <ul>
+      <li>把 S1-03 選的末日頻道拆兩欄 → 60 秒暫停填寫 → 圈一個「現在就能做的可控行動」</li>
+    </ul>
+    <table class="tbl"><tr><th>原始訊號（確定發生的事）</th><th>雜訊（大腦追加的解讀）</th></tr>
+    <tr><td>主管還沒回我訊息</td><td>他一定對我不滿</td></tr></table>
+    <ul><li>機制：斯多葛二分法 × CBT 事實/想法分離 → 你是訊號工程師，不是雜訊的人質</li></ul>
+    <span class="img"><b>IMG</b>　混音台畫面，一條訊號分成上下兩軌（藍=事實、紅=腦補）。</span>
+  </div>
+
+  <div class="slide"><div class="id">S1-14 · 金句</div>
+    <h3>第一集小結：痛 vs 苦</h3>
+    <ul>
+      <li class="quote">痛為難免，苦是自取（達賴喇嘛＋圖圖）→ 雜訊難免會來，但要不要轉大聲，是你的旋鈕</li>
+      <li>你已學會：偵測頻道、拆解訊號。下一集——校準與發射。</li>
+    </ul>
+    <span class="img"><b>IMG</b>　石頭沉入水中（痛），水面擴散層層紅色聲波漣漪（苦）。</span>
+  </div>
+
+  <div class="slide"><div class="id">S1-15 · 過場 / 預告</div>
+    <h3>下集預告：成為自己的電台</h3>
+    <ul><li>學會四家校準術，把焦慮的電台調成你想播的頻道｜把今天的頻道與評分留在校準卡上</li></ul>
+    <span class="img"><b>IMG</b>　廣播塔頂端，紅光緩緩被青藍光取代，預示轉變。</span>
+  </div>
+
+  <!-- ========== 第二集 ========== -->
+  <div class="ep e2">
+    <div class="tag">Episode 02</div>
+    <h2>發射：成為自己的電台</h2>
+    <div class="arc">起（複習＋90秒轉台暖身）→ 承（四家校準術＋選頻道）→ 轉（東西對照＋頻率可訓練）→ 合（每日練習＋反向發射＋賦能收尾）</div>
+  </div>
+
+  <div class="phase">起 · WARM-UP</div>
+
+  <div class="slide"><div class="id">S2-01 · 封面</div>
+    <h3>告別焦慮 · 第二集</h3>
+    <ul><li>主標：成為自己的電台｜副標：四道古老的校準術 × 把智慧變成肌肉</li></ul>
+    <span class="img"><b>IMG</b>　同一座廣播塔，這次發射清澈青藍訊號劃破暗夜，比第一集明亮。</span>
+  </div>
+
+  <div class="slide act"><div class="id">S2-02</div><span class="pill">互動 4</span>
+    <h3>90 秒緊急轉台（複習＋暖身）</h3>
+    <ul>
+      <li>① 偵測「我注意到末日頻道正在播」② 降噪：吸4秒吐6秒×4 ③ 轉台：「這是念頭，不是事實」④ 校準：「下一個最小可控行動是什麼？」</li>
+    </ul>
+    <span class="img"><b>IMG</b>　中央發光真空管/呼吸光圈隨吸吐脹縮，背景波形從鋸齒轉平穩。</span>
+  </div>
+
+  <div class="slide"><div class="id">S2-03 · 本集地圖</div>
+    <h3>四道校準術</h3>
+    <ul><li>斯多葛（上集開場）｜道家｜禪宗｜儒家＋現代正念 → 最後合成一張對照表</li></ul>
+    <span class="img"><b>IMG</b>　希臘柱／水紋／菩提葉／竹簡 四符號環繞中央收音機。</span>
+  </div>
+
+  <div class="phase">承 · FOUR TUNING ARTS</div>
+
+  <div class="slide"><div class="id">S2-04 · 斯多葛加碼</div>
+    <h3>為焦慮打疫苗</h3>
+    <ul>
+      <li>消極想像：預先溫和想像最壞情況 → 去災難化（= 預先收聽雜訊降低衝擊）</li>
+      <li>Amor Fati：擁抱命運、停止對抗省功率｜澄清：斯多葛不是冷漠靜音，是不被雜訊挾持</li>
+    </ul>
+    <span class="img"><b>IMG</b>　打疫苗的手臂，針筒裡是「想像中的靜電風暴」，溫和不驚悚。</span>
+  </div>
+
+  <div class="slide"><div class="id">S2-05 · 道家①</div>
+    <h3>無為與致虛守靜</h3>
+    <ul>
+      <li class="quote">致虛極，守靜篤。萬物並作，吾以觀復（道德經 16 章）</li>
+      <li>無為＝放下無效控制（≠不行動）；致虛守靜＝清空雜訊、把電台調回靜頻</li>
+    </ul>
+    <span class="img"><b>IMG</b>　極靜水面倒映月亮，岸邊靜坐，水墨留白；遠處一座無聲廣播塔。</span>
+  </div>
+
+  <div class="slide"><div class="id">S2-06 · 道家②</div>
+    <h3>上善若水</h3>
+    <ul>
+      <li class="quote">天下莫柔弱於水，而攻堅強者莫之能勝（道德經 78 章）</li>
+      <li>水 = 心理靈活性：讓雜訊流過而不卡頻；剛者易折，柔者長存</li>
+    </ul>
+    <span class="img"><b>IMG</b>　水流繞過巨石、滴水穿石，水紋化為平穩聲波。</span>
+  </div>
+
+  <div class="slide"><div class="id">S2-07 · 禪宗</div>
+    <h3>本來無一物 × 無念為宗</h3>
+    <ul>
+      <li class="quote">本來無一物，何處惹塵埃（行由品）→ 念頭只是電波上暫時的雜訊顯影</li>
+      <li>無念為宗：念起即覺、任其生滅，不二次糾纏（反芻＝跳針）｜不思善惡 = 認知重構</li>
+      <li>認知解離：「我收到一個焦慮的念頭」→ 念頭失去控制力</li>
+    </ul>
+    <span class="img"><b>IMG</b>　明鏡/夜空，雜訊雪花飄過後依舊清明。</span>
+  </div>
+
+  <div class="slide"><div class="id">S2-08 · 儒家</div>
+    <h3>中庸與三省</h3>
+    <ul>
+      <li class="quote">喜怒哀樂之未發謂之中，發而中節謂之和（中庸）→ 情緒不是靜音，是調到適切音量</li>
+      <li>曾子「吾日三省吾身」= CBT 晚間行為回顧的東方原型｜在關係與責任中安身立命</li>
+    </ul>
+    <span class="img"><b>IMG</b>　竹簡與夜燈，燈下自省，旁邊一台音量適中的收音機。</span>
+  </div>
+
+  <div class="slide"><div class="id">S2-09 · 正念/現代</div>
+    <h3>你不是你的雜訊</h3>
+    <ul>
+      <li>正念 = 純然注意，不評判地監聽當下｜ACT 認知解離「樹葉與溪流」｜MBSR/MBCT 系統化</li>
+      <li class="quote">你不是你的想法，你是那個收聽的人。</li>
+    </ul>
+    <span class="img"><b>IMG</b>　溪流漂著落葉，每片載一個念頭文字，緩緩流走。</span>
+  </div>
+
+  <div class="slide act"><div class="id">S2-10</div><span class="pill">互動 5</span>
+    <h3>選你的抗噪頻道</h3>
+    <ul>
+      <li>四個口訣頻道選一個，對著螢幕大聲唸出：</li>
+      <li>斯多葛台「這不歸我管，我只發射我能控制的」｜道家台「沒事，這訊號隨風而過」</li>
+      <li>禪宗台「我不等於這段雜訊」｜儒家台「我正在調頻，這只是過程」</li>
+      <li>機制：執行意圖＋朗誦承諾感；四選一本身就是自我覺察</li>
+    </ul>
+    <span class="img"><b>IMG</b>　四張復古頻道卡並排，各一個流派符號＋口訣，其中一張被點亮。</span>
+  </div>
+
+  <div class="phase">轉 · SYNTHESIS</div>
+
+  <div class="slide"><div class="id">S2-11 · 全片高潮</div>
+    <h3>黃金對照表</h3>
+    <table class="tbl">
+      <tr><th>東方智慧</th><th>西方心理學</th><th>神經/科學機制</th></tr>
+      <tr><td>禪「不思善惡」＋斯多葛「看法」</td><td>認知重構/再評估</td><td>降杏仁核反應性</td></tr>
+      <tr><td>道家「無為」＋斯多葛「二分法」</td><td>接納 ACT、降經驗性迴避</td><td>平息警報中心</td></tr>
+      <tr><td>禪「本來無一物」＋致虛守靜</td><td>認知解離/正念</td><td>情緒習慣化、去活化 DMN</td></tr>
+    </table>
+    <ul><li class="quote">訊號是中立的，雜訊是內建的——而內建的，就能重新調頻。</li></ul>
+    <span class="img"><b>IMG</b>　三欄對照的頻譜儀風格儀表板，留白讓文字呼吸。</span>
+  </div>
+
+  <div class="slide"><div class="id">S2-12 · 鐵證</div>
+    <h3>頻率是可以訓練的</h3>
+    <ul>
+      <li>哈佛 MBSR：8 週正念後，海馬迴灰質增加、杏仁核灰質減少</li>
+      <li>這台電台不是天生鎖頻，是練出來的——你能重新佈線</li>
+    </ul>
+    <span class="img"><b>IMG</b>　大腦長出新神經連結光點，由紅轉藍、由暗轉亮。</span>
+  </div>
+
+  <div class="phase">合 · BECOME THE TRANSMITTER</div>
+
+  <div class="slide"><div class="id">S2-13 · 卡片 / 流程</div>
+    <h3>把智慧變成肌肉：一日電台保養</h3>
+    <ul>
+      <li>早晨｜觀點抽離法（飄上太空俯瞰，「這問題真那麼大嗎」）</li>
+      <li>工作急救｜5-5-5 感官接地（5看/5聽/5觸，中斷跳針）</li>
+      <li>情緒來襲｜情緒接納 4 步（觀察→呼吸→擴展→允許）</li>
+      <li>睡前｜致虛守靜 Brain Dump（數位排毒＋雜訊寫到紙上）</li>
+      <li>回顧｜中和晚間三省（靜心1分→三省3分→設一微目標1分）</li>
+      <li>挑一個開始，連續做就會重新佈線</li>
+    </ul>
+    <span class="img"><b>IMG</b>　「電台保養日誌」，一天不同時段各對應一個練習圖示。</span>
+  </div>
+
+  <div class="slide act"><div class="id">S2-14</div><span class="pill">互動 6</span>
+    <h3>反向廣播給未來的你</h3>
+    <ul>
+      <li>想一件反覆擔心、還沒發生的事 → 手機錄 30 秒語音給「下次焦慮的自己」</li>
+      <li class="quote">「這裡是＿＿的穩定頻道。現在主要雜訊是＿＿。我無法控制＿＿，但我可以選擇＿＿。先回到呼吸，再做＿＿。」</li>
+      <li>命名「焦慮時播放」→ 你不再只是收訊者，你成了自己的電台，向未來發射安定</li>
+    </ul>
+    <span class="img"><b>IMG</b>　手機錄音介面化為小型發射台，紅色 REC 燈亮，訊號波紋向遠方擴散。</span>
+  </div>
+
+  <div class="slide"><div class="id">S2-15 · 敘事收束</div>
+    <h3>回到那個故事</h3>
+    <ul>
+      <li>回收 S1-04 埋線：講者「名不副實」的雜訊 → 用二分法＋不思善惡調頻</li>
+      <li class="quote">「我不是落後，是去拿資源」｜「找到你做得最好和最不好的地方——那就是著力點」</li>
+    </ul>
+    <span class="img"><b>IMG</b>　講台上的人，身後電台儀表從紅光轉為篤定暖光，影子與身體合一。</span>
+  </div>
+
+  <div class="slide"><div class="id">S2-16 · 收尾 + 帶走</div>
+    <h3>訊號是中立的，雜訊是內建的</h3>
+    <ul>
+      <li class="quote">而你，能重新校準那座電台。</li>
+      <li>行動：不必全做，今晚只挑一個練習、調一次頻</li>
+      <li>帶走：七日頻率校準卡（QR）——每天填一列，第七天回看第一集重新掃描，比較前後分數</li>
+    </ul>
+    <span class="img"><b>IMG</b>　暗夜被發著青藍訊號的廣播塔點亮，地平線透出晨光，與 S1-01 紅色雜訊塔首尾對照。</span>
+  </div>
+
+  <!-- 互動總表 -->
+  <section>
+    <div class="ep" style="background:linear-gradient(110deg,rgba(232,184,109,.14),rgba(232,184,109,.02))">
+      <div class="tag" style="color:var(--gold)">Interaction System</div>
+      <h2>🎙 六個互動 · 三模型碰撞整合</h2>
+      <div class="arc">2 集 × 3 個，對齊每集起承轉合，串成路徑：偵測雜訊 → 拆訊號 → 轉台 → 選頻道 → 反向發射 → 七日校準</div>
+    </div>
+    <table class="tbl">
+      <tr><th>#</th><th>互動</th><th>位置</th><th>機制</th></tr>
+      <tr><td>1</td><td>末日頻率掃描</td><td>S1 起 / S1-03</td><td>外化、命名焦慮</td></tr>
+      <tr><td>2</td><td>倒帶重播 <span style="color:var(--gold)">預錄獨有</span></td><td>S1 承 / S1-06</td><td>體感事件中立</td></tr>
+      <tr><td>3</td><td>訊號 vs 雜訊分流台</td><td>S1 合 / S1-13</td><td>斯多葛二分法×CBT</td></tr>
+      <tr><td>4</td><td>90 秒緊急轉台</td><td>S2 起 / S2-02</td><td>降生理喚起＋認知解離</td></tr>
+      <tr><td>5</td><td>選你的抗噪頻道</td><td>S2 承 / S2-10</td><td>執行意圖＋自我覺察</td></tr>
+      <tr><td>6</td><td>反向廣播給未來的你</td><td>S2 合 / S2-14</td><td>預建腳本＋心理距離</td></tr>
+      <tr><td>—</td><td>七日頻率校準卡</td><td>貫穿 / S2-16 帶走</td><td>重複練習＋可感知進步</td></tr>
+    </table>
+
+    <div class="clash">
+      <div class="model g"><h4><span class="dot"></span>Gemini</h4>
+        <ul><li>畫面感最強</li><li>靜電外化診斷</li><li>真空管調息視覺</li><li>SOS 口訣 + QR 桌布</li></ul>
+        <div class="pick">首選：二分法調頻旋鈕</div></div>
+      <div class="model c"><h4><span class="dot"></span>Codex</h4>
+        <ul><li>路徑系統最完整</li><li>5 具名末日頻道</li><li>90 秒四步轉台</li><li>七日前後評分卡</li></ul>
+        <div class="pick">首選：90 秒緊急轉台</div></div>
+      <div class="model cl"><h4><span class="dot"></span>Claude</h4>
+        <ul><li>貫穿兩集的校準卡</li><li>倒帶重播（預錄獨有）</li><li>把限制翻成優勢</li><li>當黏合劑整合三方</li></ul>
+        <div class="pick">角色：合成連貫系統</div></div>
+    </div>
+  </section>
+
+  <!-- 下一步 -->
+  <div class="next">
+    <h2>下一步 · 請你 review 三件事</h2>
+    <ol>
+      <li><b>兩集切分點</b>：斯多葛當第一集入門（最系統好懂、直接對應拆訊號互動）／道禪儒放第二集深化——這個順序順不順？</li>
+      <li><b>6 個互動</b>：是否到位？要增、減、或換哪一個？</li>
+      <li><b>末日電台</b>：視覺語彙與文案對味嗎？紅→藍的視覺弧線喜歡嗎？</li>
+    </ol>
+    <p style="color:var(--ink-dim);font-size:14px;margin-bottom:0">確認後 → 進 open-slide ＋ codex <code>$image gen</code> 生圖建置正式簡報。</p>
+  </div>
+
+  <div class="foot">告別焦慮 · 題綱閱讀版 v2　·　末日廣播電台　·　CALIBRATING…</div>
+
+</div>
+</body>
+</html>

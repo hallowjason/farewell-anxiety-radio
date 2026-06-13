@@ -1,0 +1,7 @@
+.claude/
+assets/generated/*.png
+assets/爺爺照片.JPG
+assets/generated/s1-cover-test.jpg
+*.log
+*.m4a
+.DS_Store

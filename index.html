@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d12">
+<title>告別焦慮 · 末日廣播電台</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<!-- 開機 / 進入層 -->
+<div id="boot">
+  <div class="boot-inner">
+    <div class="boot-static"></div>
+    <div class="boot-dial"><span class="boot-needle"></span></div>
+    <div class="boot-kicker">A SIGNAL FROM WITHIN</div>
+    <h1 class="boot-title">告別焦慮</h1>
+    <p class="boot-sub">將傳統智慧化為抗壓的「心」濾鏡</p>
+    <p class="boot-tag">末日廣播電台 · 一場關於放下的旅程</p>
+    <button id="enterBtn" class="enter-btn">▸ 接通訊號　進入</button>
+    <p class="boot-hint">建議戴上耳機 · 找一個安靜的地方</p>
+  </div>
+</div>
+
+<!-- 主舞台 -->
+<div id="app" hidden>
+  <!-- 頂部頻率導航條 -->
+  <header id="topbar">
+    <button id="mapBtn" class="icon-btn" aria-label="旅程地圖">⊞ 旅程</button>
+    <div id="epTabs">
+      <button class="ep-tab is-active" data-ep="1">EP1 偵測</button>
+      <button class="ep-tab" data-ep="2">EP2 發射</button>
+    </div>
+    <div id="freqMeter"><div id="freqFill"></div><span id="freqLabel">88.0</span></div>
+  </header>
+
+  <!-- 投影片舞台 -->
+  <main id="stage" tabindex="0"></main>
+
+  <!-- 翻頁控制 -->
+  <button class="nav-arrow prev" id="prevBtn" aria-label="上一頁">‹</button>
+  <button class="nav-arrow next" id="nextBtn" aria-label="下一頁">›</button>
+  <div id="pageDots"></div>
+</div>
+
+<!-- 旅程地圖 overlay -->
+<div id="mapOverlay" hidden>
+  <div class="map-head"><h2>頻率旅程</h2><button id="mapClose" class="icon-btn">✕ 關閉</button></div>
+  <div id="mapBody"></div>
+</div>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>
